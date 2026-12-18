@@ -24,7 +24,7 @@ spec:
             - until nc -z mysql.food-ordering.svc.cluster.local 3306; do echo "Waiting for MySQL..."; sleep 3; done
       containers:
         - name: backend
-          image: akeelahmad8639/food-backend:1.0.0
+          image: akeelahmad8639/food-backend:1.0.1
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
