@@ -1,5 +1,7 @@
 # Online Food Ordering on Kubernetes
 
+Student: **Akeel Ahmad** · Roll number: **202401100400020**
+
 This repository packages the supplied Angular and Spring Boot demo application and provides Kubernetes, Prometheus, and Grafana configuration. Docker Hub image names are `akeelahmad8639/food-ordering-frontend:1.0.0` and `akeelahmad8639/food-ordering-backend:1.0.0`.
 
 ## Build and publish images
@@ -58,7 +60,7 @@ kubectl -n food-ordering port-forward svc/grafana 3000:3000
 ```
 
 Prometheus: http://localhost:9090/targets — expected job `food-ordering-backend` UP.
-Grafana: http://localhost:3000 (demo user/password: `admin` / `admin`; change for any shared environment). The data source is provisioned. Import `grafana/food-ordering-dashboard.json` using Dashboards > New > Import.
+Grafana: http://localhost:3000 (demo user/password: `admin` / `admin`; change for any shared environment). The Prometheus data source and latency alert are provisioned automatically. Import `grafana/food-ordering-dashboard.json` using Dashboards > New > Import.
 
 PromQL:
 
@@ -66,7 +68,7 @@ PromQL:
 2. p95 latency (seconds): `histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))`
 3. HTTP 5xx rate: `sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))`
 
-Issue requests repeatedly to populate the five-minute rate windows. Enable Spring's histogram buckets via application.properties. Alert rule: in Grafana Alerting > Alert rules, create `Food Ordering High API Latency`, evaluate every 30s, pending 2m, threshold p95 > 1 second; require traffic > 0.1 requests/s (or use a matching AND condition). Check NoData behavior so idle periods do not page. The dashboard includes backend scrape availability; kube-state-metrics is not deployed.
+Issue requests repeatedly to populate the five-minute rate windows. Enable Spring's histogram buckets via application.properties. Alert rule `Food Ordering High API Latency` is provisioned from `grafana/provisioning/alerting/food-ordering-alert.yaml`; the same rule is mounted by the monitoring manifest. It evaluates every 30s, remains pending for 2m, and uses a p95 > 1 second query guarded by traffic > 0.1 requests/s. No data is treated as OK to avoid idle traffic alerts. Verify its state in Alerting > Alert rules. The dashboard includes backend scrape availability; kube-state-metrics is not deployed.
 
 ## Verification and evidence
 

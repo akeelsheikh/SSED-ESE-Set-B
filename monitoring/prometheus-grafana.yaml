@@ -81,6 +81,64 @@ data:
         access: proxy
         url: http://prometheus:9090
         isDefault: true
+        uid: Prometheus
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-alerting
+  namespace: food-ordering
+data:
+  alert-rules.yaml: |
+    apiVersion: 1
+    groups:
+      - orgId: 1
+        name: food-ordering-latency
+        folder: Food Ordering
+        interval: 30s
+        rules:
+          - uid: food-api-latency
+            title: Food Ordering High API Latency
+            condition: B
+            data:
+              - refId: A
+                relativeTimeRange:
+                  from: 300
+                  to: 0
+                datasourceUid: Prometheus
+                model:
+                  datasource:
+                    type: prometheus
+                    uid: Prometheus
+                  editorMode: code
+                  expr: '(histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) > 1) and (sum(rate(http_server_requests_seconds_count[5m])) > 0.1)'
+                  instant: true
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  refId: A
+              - refId: B
+                relativeTimeRange:
+                  from: 0
+                  to: 0
+                datasourceUid: __expr__
+                model:
+                  datasource:
+                    type: __expr__
+                    uid: __expr__
+                  expression: $A > 0
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  refId: B
+                  type: math
+            for: 2m
+            noDataState: OK
+            execErrState: Error
+            annotations:
+              summary: API p95 latency is above 1 second under sustained traffic.
+              description: Fires only when p95 latency exceeds 1 second and request rate is above 0.1 requests/second.
+            labels:
+              severity: warning
+            isPaused: false
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -115,6 +173,8 @@ spec:
           volumeMounts:
             - name: datasource
               mountPath: /etc/grafana/provisioning/datasources
+            - name: alerting
+              mountPath: /etc/grafana/provisioning/alerting
           resources:
             requests:
               cpu: 100m
@@ -126,6 +186,9 @@ spec:
         - name: datasource
           configMap:
             name: grafana-datasource
+        - name: alerting
+          configMap:
+            name: grafana-alerting
 ---
 apiVersion: v1
 kind: Service
