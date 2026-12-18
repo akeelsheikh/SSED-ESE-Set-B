@@ -115,6 +115,8 @@ kubectl port-forward -n food-ordering svc/frontend 8088:80
 
 ## Q2. Performance Monitoring, Dashboarding & Alerting
 
+See the [Question 2 verification report](evidence/question-2-report.md) for recorded query results, dashboard panels and alert evaluation.
+
 ### Part A — Prometheus Setup & PromQL Queries
 
 Deploy the monitoring stack (`monitoring` namespace: Prometheus, `kube-state-metrics`, and pre-provisioned Grafana):
