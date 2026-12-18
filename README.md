@@ -210,3 +210,7 @@ kubectl port-forward -n monitoring svc/grafana 3000:3000
 - **Q1 (Containerization & Kubernetes):** Created multi-stage Dockerfiles for Angular and Spring Boot, enabled Prometheus histogram buckets and env-based MySQL configuration, pushed images to Docker Hub (`akeelahmad8639`), and deployed Namespace `food-ordering`, ConfigMap, Secret, MySQL PVC (`Bound`), MySQL/Backend/Frontend Deployments & Services, resource limits, `/health` probes, and Ingress. Verified menu load, MySQL order persistence across pod restarts, and `/actuator/prometheus`.
 - **Q2 (Monitoring, Dashboarding & Alerting):** Deployed Prometheus, `kube-state-metrics`, and Grafana in `monitoring` namespace. Verified `food-ordering-spring` target `UP`, executed all 3 PromQL queries, exported the `Food Ordering Application Performance` dashboard JSON, and configured & demonstrated the `High P95 HTTP Response Latency` alert rule (`>1s` for `2m` with minimum-traffic guard) firing under controlled latency load.
 ```
+
+## Live verification evidence
+
+See [live verification output](evidence/live-verification.txt) for the recorded deployment and monitoring checks.
