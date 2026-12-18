@@ -10,7 +10,7 @@
 | **Upstream Repository** | https://github.com/atindeRR/SSED-ESE-Set-B |
 | **Docker Hub Profile** | https://hub.docker.com/u/akeelahmad8639 |
 | **Frontend Image** | `akeelahmad8639/food-frontend:1.0.0` ([Docker Hub](https://hub.docker.com/r/akeelahmad8639/food-frontend)) |
-| **Backend Image** | `akeelahmad8639/food-backend:1.0.0` ([Docker Hub](https://hub.docker.com/r/akeelahmad8639/food-backend)) |
+| **Backend Image** | `akeelahmad8639/food-backend:1.0.1` ([Docker Hub](https://hub.docker.com/r/akeelahmad8639/food-backend)) |
 
 ---
 
@@ -69,10 +69,10 @@
 
 Build and push commands:
 ```bash
-docker build -t akeelahmad8639/food-backend:1.0.0 -t akeelahmad8639/food-backend:latest ./backend
+docker build -t akeelahmad8639/food-backend:1.0.1 -t akeelahmad8639/food-backend:latest ./backend
 docker build -t akeelahmad8639/food-frontend:1.0.0 -t akeelahmad8639/food-frontend:latest ./frontend
 
-docker push akeelahmad8639/food-backend:1.0.0
+docker push akeelahmad8639/food-backend:1.0.1
 docker push akeelahmad8639/food-backend:latest
 docker push akeelahmad8639/food-frontend:1.0.0
 docker push akeelahmad8639/food-frontend:latest
@@ -200,7 +200,7 @@ kubectl port-forward -n monitoring svc/grafana 3000:3000
 
 ### Docker Images & Deployment Details
 - **Frontend Image:** `akeelahmad8639/food-frontend:1.0.0`
-- **Backend Image:** `akeelahmad8639/food-backend:1.0.0`
+- **Backend Image:** `akeelahmad8639/food-backend:1.0.1`
 - **Kubernetes Cluster:** Docker Desktop Kubernetes (`v1.36.1`)
 - **Application URL (port-forward / NodePort):** `http://127.0.0.1:8088` (NodePort `30080`, Ingress host `food-ordering.local`)
 - **Prometheus URL:** `http://127.0.0.1:9090` (NodePort `30090`)
